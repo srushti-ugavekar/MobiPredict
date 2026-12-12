@@ -1,0 +1,66 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Flask
+instance/
+.webassets-cache
+
+# Environment variables
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Model files (generated at build time, not committed)
+*.pkl
+*.joblib
+*.h5
+*.onnx
+
+# Data files (optional - remove if you want to track data)
+*.csv
+!mob_price_classification_train.csv
+!real_world_smartphones.csv
+!sample_data.csv
+
+# Logs
+*.log
+logs/
+
+# AWS
+.aws/
+
+code.zip
+

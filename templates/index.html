@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Predictor</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='2' width='14' height='20' rx='2' ry='2'/%3E%3Cline x1='12' y1='18' x2='12.01' y2='18'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="dashboard">
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <nav class="navbar">
+                <div class="navbar-brand">
+                    <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                        <line x1="12" y1="18" x2="12.01" y2="18"/>
+                    </svg>
+                    <h1 class="page-title">Mobile Predictor</h1>
+                </div>
+                <div class="navbar-right">
+                    <button class="nav-btn" id="theme-toggle" title="Toggle Theme">
+                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="4"/>
+                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                        </svg>
+                        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                        </svg>
+                    </button>
+                </div>
+            </nav>
+
+            <div class="content-wrapper">
+                <!-- Left: Form -->
+                <div class="glass-card form-container">
+                    <div class="card-header-main">
+                        <h2>Device Specifications</h2>
+                        <p class="card-subtitle">Select smartphone features</p>
+                    </div>
+                    
+                    <form id="predictionForm" class="prediction-form">
+                        <div class="form-grid">
+                            <!-- Column 1: Performance -->
+                            <div class="form-column">
+                                <h3 class="section-title-compact">Performance</h3>
+                                <div class="form-group-compact">
+                                    <label for="ram_capacity">RAM</label>
+                                    <select id="ram_capacity" name="ram_capacity" required>
+                                        <option value="">Select RAM</option>
+                                        <option value="2">2 GB</option>
+                                        <option value="3">3 GB</option>
+                                        <option value="4">4 GB</option>
+                                        <option value="6">6 GB</option>
+                                        <option value="8">8 GB</option>
+                                        <option value="12">12 GB</option>
+                                        <option value="16">16 GB</option>
+                                        <option value="18">18 GB</option>
+                                    </select>
+                                </div>
+                                <div class="form-group-compact">
+                                    <label for="internal_memory">Storage</label>
+                                    <select id="internal_memory" name="internal_memory" required>
+                                        <option value="">Select Storage</option>
+                                        <option value="32">32 GB</option>
+                                        <option value="64">64 GB</option>
+                                        <option value="128">128 GB</option>
+                                        <option value="256">256 GB</option>
+                                        <option value="512">512 GB</option>
+                                    </select>
+                                </div>
+                                <div class="form-group-compact">
+                                    <label for="processor_speed">Clock Speed</label>
+                                    <select id="processor_speed" name="processor_speed" required>
+                                        <option value="">Select Speed</option>
+                                        <option value="1.5">1.5 GHz</option>
+                                        <option value="1.8">1.8 GHz</option>
+                                        <option value="2.0">2.0 GHz</option>
+                                        <option value="2.2">2.2 GHz</option>
+                                        <option value="2.4">2.4 GHz</option>
+                                        <option value="2.6">2.6 GHz</option>
+                                        <option value="2.8">2.8 GHz</option>
+                                        <option value="3.0">3.0 GHz</option>
+                                        <option value="3.2">3.2 GHz</option>
+                                    </select>
+                                </div>
+                                <div class="form-group-compact">
+                                    <label for="num_cores">CPU Cores</label>
+                                    <select id="num_cores" name="num_cores" required>
+                                        <option value="">Select Cores</option>
+                                        <option value="4">Quad Core</option>
+                                        <option value="6">Hexa Core</option>
+                                        <option value="8">Octa Core</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Column 2: Display & Camera -->
+                            <div class="form-column">
+                                <h3 class="section-title-compact">Display & Camera</h3>
+                                <div class="form-group-compact">
+                                    <label for="primary_camera_rear">Rear Camera</label>
+                                    <select id="primary_camera_rear" name="primary_camera_rear" required>
+                                        <option value="">Select Camera</option>
+                                        <option value="5">5 MP</option>
+                                        <option value="12">12 MP</option>
+                                        <option value="48">48 MP</option>
+                                        <option value="50">50 MP</option>
+                                        <option value="64">64 MP</option>
+                                        <option value="108">108 MP</option>
+                                        <option value="200">200 MP</option>
+                                    </select>
+                                </div>
+                                <div class="form-group-compact">
+                                    <label for="primary_camera_front">Front Camera</label>
+                                    <select id="primary_camera_front" name="primary_camera_front" required>
+                                        <option value="">Select Camera</option>
+                                        <option value="5">5 MP</option>
+                                        <option value="8">8 MP</option>
+                                        <option value="16">16 MP</option>
+                                        <option value="32">32 MP</option>
+                                        <option value="50">50 MP</option>
+                                    </select>
+                                </div>
+                                <div class="form-group-compact">
+                                    <label for="num_rear_cameras">No. of Cameras</label>
+                                    <select id="num_rear_cameras" name="num_rear_cameras" required>
+                                        <option value="">Select Count</option>
+                                        <option value="1">1 Camera</option>
+                                        <option value="2">2 Cameras</option>
+                                        <option value="3">3 Cameras</option>
+                                        <option value="4">4 Cameras</option>
+                                        <option value="5">5 Cameras</option>
+                                    </select>
+                                </div>
+                                <div class="form-group-compact">
+                                    <label for="resolution_height">Resolution (H)</label>
+                                    <select id="resolution_height" name="resolution_height" required>
+                                        <option value="">Select Resolution</option>
+                                        <option value="720">720p (HD)</option>
+                                        <option value="1080">1080p (FHD)</option>
+                                        <option value="1600">1600p (HD+)</option>
+                                        <option value="2400">2400p (FHD+)</option>
+                                        <option value="2772">2772p (QHD+)</option>
+                                        <option value="3840">3840p (4K)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group-compact">
+                                    <label for="resolution_width">Resolution (W)</label>
+                                    <select id="resolution_width" name="resolution_width" required>
+                                        <option value="">Select Width</option>
+                                        <option value="720">720px</option>
+                                        <option value="1080">1080px</option>
+                                        <option value="1440">1440px</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Column 3: Screen & Battery -->
+                            <div class="form-column">
+                                <h3 class="section-title-compact">Screen & Battery</h3>
+                                <div class="form-group-compact">
+                                    <label for="screen_size">Screen Size</label>
+                                    <select id="screen_size" name="screen_size" required>
+                                        <option value="">Select Size</option>
+                                        <option value="5.0">5.0 inches</option>
+                                        <option value="5.5">5.5 inches</option>
+                                        <option value="6.0">6.0 inches</option>
+                                        <option value="6.5">6.5 inches</option>
+                                        <option value="6.7">6.7 inches</option>
+                                        <option value="7.0">7.0 inches</option>
+                                    </select>
+                                </div>
+                                <div class="form-group-compact">
+                                    <label for="refresh_rate">Refresh Rate</label>
+                                    <select id="refresh_rate" name="refresh_rate" required>
+                                        <option value="">Select Rate</option>
+                                        <option value="60">60 Hz</option>
+                                        <option value="90">90 Hz</option>
+                                        <option value="120">120 Hz</option>
+                                        <option value="144">144 Hz</option>
+                                        <option value="165">165 Hz</option>
+                                    </select>
+                                </div>
+                                <div class="form-group-compact">
+                                    <label for="battery_capacity">Battery</label>
+                                    <select id="battery_capacity" name="battery_capacity" required>
+                                        <option value="">Select Battery</option>
+                                        <option value="3000">3000 mAh</option>
+                                        <option value="4000">4000 mAh</option>
+                                        <option value="4500">4500 mAh</option>
+                                        <option value="5000">5000 mAh</option>
+                                        <option value="5500">5500 mAh</option>
+                                        <option value="6000">6000 mAh</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Column 4: Connectivity -->
+                            <div class="form-column">
+                                <h3 class="section-title-compact">Connectivity</h3>
+                                <div class="form-group-compact">
+                                    <label for="five_g">5G</label>
+                                    <select id="five_g" name="5G_or_not" required>
+                                        <option value="">Select</option>
+                                        <option value="1">Yes</option>
+                                        <option value="0">No</option>
+                                    </select>
+                                </div>
+                                <div class="form-group-compact">
+                                    <label for="fast_charging_available">Fast Charging</label>
+                                    <select id="fast_charging_available" name="fast_charging_available" required>
+                                        <option value="">Select</option>
+                                        <option value="1">Yes</option>
+                                        <option value="0">No</option>
+                                    </select>
+                                </div>
+                                <div class="form-group-compact">
+                                    <label for="extended_memory_available">Expandable Storage</label>
+                                    <select id="extended_memory_available" name="extended_memory_available" required>
+                                        <option value="">Select</option>
+                                        <option value="1">Yes</option>
+                                        <option value="0">No</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="sample-btn" onclick="fillSampleData()">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                                </svg>
+                                Quick Fill
+                            </button>
+                            <button type="submit" class="submit-btn" id="submitBtn">
+                                <span class="btn-text">Predict Price</span>
+                                <span class="btn-loader" style="display: none;">Analyzing...</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Right: Results -->
+                <div class="results-panel">
+                    <div class="glass-card result-card" id="resultCard" style="display: none;">
+                        <h2>Prediction Result</h2>
+                        <div class="price-range" id="priceRange"></div>
+                        <div class="prediction-details" id="predictionDetails"></div>
+                        <button class="reset-btn" onclick="resetForm()">New Prediction</button>
+                    </div>
+
+                    <div class="glass-card error-card" id="errorCard" style="display: none;">
+                        <h3>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="15" y1="9" x2="9" y2="15"/>
+                                <line x1="9" y1="9" x2="15" y2="15"/>
+                            </svg>
+                            Error
+                        </h3>
+                        <p id="errorMessage"></p>
+                        <button class="reset-btn" onclick="resetForm()">Try Again</button>
+                    </div>
+
+                    <div class="glass-card placeholder-card" id="placeholderCard">
+                        <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                            <line x1="12" y1="18" x2="12.01" y2="18"/>
+                        </svg>
+                        <h3>Ready to Predict</h3>
+                        <p>Select device specifications and click "Predict Price" to see the estimated price range.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommendations Section -->
+            <div class="glass-card recommendations-card" id="recommendationsCard" style="display: none;">
+                <div class="card-header-main">
+                    <h2>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                        </svg>
+                        Matching Smartphones
+                    </h2>
+                    <p class="card-subtitle">Real devices matching your specifications</p>
+                </div>
+                <div class="phone-grid" id="phoneGrid"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
